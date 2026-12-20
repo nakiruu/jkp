@@ -53,13 +53,15 @@ MAX_DECAY_HORIZON = 512
 
 
 def validate_columns_required(cols: list[str]) -> None:
-    """Validate declared panel columns against price, ``fund:``, and ``val:`` namespaces."""
+    """Validate declared panel columns against price, ``fund:``, ``val:``, and ``mkt:`` namespaces."""
     for column in cols:
         if column in _PRICE_COLS:
             continue
         if column.startswith("fund:"):
             continue
         if column.startswith("val:"):
+            continue
+        if column.startswith("mkt:"):
             continue
         raise ValueError(f"unknown panel column: {column}")
 
